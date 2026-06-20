@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halliru Shuaibu Shuaibu - INS205 Assessment</title>
+<style>
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 2.8rem;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #eef2f5;
+            color: #333;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0056b3;
+            border-left: 4px solid #0056b3;
+            padding-left: 10px;
+        }
+
+        #send-btn {
+            display: inline-block;
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: filter 0.3s;
+        }
+
+        #send-btn:hover {
+            filter: brightness(85%);
+        }
+</style>
+</head>
+<body>
+<h1>INS205 Web Assessment</h1>
+
+<section>
+<h2>About Me</h2>
+<p><strong>Full Name:</strong> Halliru Shuaibu Shuaibu</p>
+<p><strong>Department:</strong> Computer Science</p>
+<p><strong>Matriculation Number:</strong> UJ/2025/CP/0158</p>
+<p><strong>Level:</strong> 200 Level</p>
+<p><strong>Other Details:</strong> I am a 200 Level Computer Science student of University of Jos with interest in web development and software engineering.</p>
+</section>
+
+<section>
+<h2>About This Page</h2>
+<p>This page was created for the course <strong>INS205: Web Application Development</strong>.</p>
+<p>The assignment demonstrates use of HTML5 semantic tags, internal CSS for styling, and JavaScript for dynamic behavior. This page shows my understanding of structuring web content and applying styles without external frameworks.</p>
+</section>
+
+<section>
+<h2>Contact Me</h2>
+<p>Use the button below to send me an email via your default mail client.</p>
+<a href="mailto:2025cp0158@unijos.edu.ng" id="send-btn">Send Email</a>
+</section>
+
+<script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2025/CP/0158"; // <-- YOUR MAT. NO.
+
+        /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+</script>
+</body>
+</html>
